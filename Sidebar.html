@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@10..48,400;10..48,500;10..48,600&family=Funnel+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: oklch(98.5% 0.005 75);
+        --surface: oklch(100% 0 0);
+        --surface-2: oklch(96.5% 0.008 75);
+        --rule: oklch(89% 0.01 75);
+        --ink: oklch(20% 0.015 60);
+        --ink-soft: oklch(38% 0.012 60);
+        --ink-muted: oklch(56% 0.01 60);
+        --accent: oklch(58% 0.21 32); /* GestaltBI orange */
+        --accent-soft: oklch(96% 0.04 40);
+        --pos: oklch(56% 0.16 150);
+        --neg: oklch(58% 0.21 25);
+
+        --r-xs: 4px;
+        --r-sm: 6px;
+        --r-md: 10px;
+        --r-lg: 14px;
+
+        --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+        --font-body: 'Funnel Sans', ui-sans-serif, system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { margin: 0; padding: 0; background: var(--bg); }
+      body {
+        font-family: var(--font-body);
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ink);
+        padding: 16px;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        margin: 0 0 4px;
+        color: var(--ink);
+      }
+      .lede {
+        font-size: 12px;
+        color: var(--ink-soft);
+        margin: 0 0 16px;
+      }
+
+      .source {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: var(--r-md);
+        font-size: 12px;
+        margin-bottom: 14px;
+      }
+      .source__icon {
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        background: var(--accent);
+        flex: none;
+      }
+      .source__name {
+        font-family: var(--font-mono);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .source__meta {
+        margin-left: auto;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .table {
+        background: var(--surface);
+        border: 1px solid var(--rule);
+        border-radius: var(--r-md);
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .table__head {
+        display: grid;
+        grid-template-columns: 1fr 60px;
+        padding: 8px 12px;
+        background: var(--surface-2);
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted);
+        border-bottom: 1px solid var(--rule);
+      }
+      .table__body {
+        max-height: 360px;
+        overflow-y: auto;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 60px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--rule);
+        gap: 8px;
+        align-items: start;
+      }
+      .row:last-child { border-bottom: 0; }
+      .row__main { min-width: 0; }
+      .row__code {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink);
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .row__label {
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin-top: 1px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .row__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        margin-top: 5px;
+      }
+      .tag {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-soft);
+        background: var(--surface-2);
+        padding: 1px 5px;
+        border-radius: var(--r-xs);
+      }
+      .type {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        text-align: right;
+        align-self: start;
+        color: var(--ink-soft);
+        padding-top: 1px;
+      }
+      .type--number  { color: oklch(48% 0.16 240); }
+      .type--date    { color: oklch(50% 0.18 280); }
+      .type--boolean { color: oklch(50% 0.18 160); }
+
+      .actions {
+        display: flex;
+        gap: 8px;
+      }
+      button.primary {
+        flex: 1;
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 600;
+        color: white;
+        background: var(--accent);
+        border: 0;
+        padding: 10px 14px;
+        border-radius: var(--r-md);
+        cursor: pointer;
+        transition: filter 120ms ease;
+      }
+      button.primary:hover:not(:disabled) { filter: brightness(0.94); }
+      button.primary:disabled { opacity: 0.5; cursor: progress; }
+
+      button.ghost {
+        font-family: var(--font-body);
+        font-size: 12px;
+        color: var(--ink-soft);
+        background: transparent;
+        border: 1px solid var(--rule);
+        padding: 9px 12px;
+        border-radius: var(--r-md);
+        cursor: pointer;
+      }
+      button.ghost:hover { color: var(--ink); border-color: var(--ink-muted); }
+
+      .hint {
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin-top: 10px;
+      }
+      .error {
+        font-size: 12px;
+        color: var(--neg);
+        margin-top: 10px;
+        padding: 8px 10px;
+        background: oklch(96% 0.04 25);
+        border-radius: var(--r-sm);
+      }
+
+      .skeleton {
+        height: 14px;
+        background: linear-gradient(90deg, var(--surface-2) 0%, var(--rule) 50%, var(--surface-2) 100%);
+        background-size: 200% 100%;
+        animation: shimmer 1.4s linear infinite;
+        border-radius: var(--r-xs);
+        margin-bottom: 8px;
+      }
+      .skeleton:last-child { width: 60%; }
+      @keyframes shimmer {
+        0%   { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>GestaltBI Setup</h1>
+    <p class="lede">
+      Infer a config bundle from this sheet. Open the result in
+      <code style="font-family:var(--font-mono);">config-editor</code>
+      or commit it straight to a <code style="font-family:var(--font-mono);">/gh/&lt;org&gt;/&lt;repo&gt;</code> path.
+    </p>
+
+    <div id="source" class="source" hidden>
+      <div class="source__icon"></div>
+      <div class="source__name" id="source-name"></div>
+      <div class="source__meta" id="source-meta"></div>
+    </div>
+
+    <div id="loading">
+      <div class="skeleton" style="width: 90%"></div>
+      <div class="skeleton" style="width: 70%"></div>
+      <div class="skeleton" style="width: 80%"></div>
+      <div class="skeleton" style="width: 55%"></div>
+    </div>
+
+    <div id="preview" hidden>
+      <div class="table">
+        <div class="table__head">
+          <div>Column</div>
+          <div style="text-align:right">Type</div>
+        </div>
+        <div class="table__body" id="rows"></div>
+      </div>
+    </div>
+
+    <div class="actions" id="actions" hidden>
+      <button id="refresh" class="ghost" type="button">Refresh</button>
+      <button id="download" class="primary" type="button">Download ZIP</button>
+    </div>
+
+    <p class="hint">
+      Heavy processing ops (geocode, aggregate, …) and analysis modes are left
+      empty so you can wire them in <code style="font-family:var(--font-mono);">config-editor</code>.
+    </p>
+
+    <div id="error" class="error" hidden></div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      function renderError(msg) {
+        $('error').textContent = msg;
+        $('error').hidden = false;
+        $('loading').hidden = true;
+      }
+
+      function renderPreview(data) {
+        $('source-name').textContent = data.sheetName;
+        $('source-meta').textContent =
+          data.rows + ' row' + (data.rows === 1 ? '' : 's') + ' · ' +
+          data.columns.length + ' col' + (data.columns.length === 1 ? '' : 's');
+        $('source').hidden = false;
+
+        const rows = $('rows');
+        rows.innerHTML = '';
+        for (const c of data.columns) {
+          const row = document.createElement('div');
+          row.className = 'row';
+          const main = document.createElement('div');
+          main.className = 'row__main';
+          const code = document.createElement('div');
+          code.className = 'row__code';
+          code.textContent = c.code;
+          main.appendChild(code);
+          if (c.label && c.label !== c.code) {
+            const label = document.createElement('div');
+            label.className = 'row__label';
+            label.textContent = c.label;
+            main.appendChild(label);
+          }
+          if (c.tags && c.tags.length) {
+            const tags = document.createElement('div');
+            tags.className = 'row__tags';
+            for (const t of c.tags) {
+              const tag = document.createElement('span');
+              tag.className = 'tag';
+              tag.textContent = t;
+              tags.appendChild(tag);
+            }
+            main.appendChild(tags);
+          }
+          row.appendChild(main);
+
+          const type = document.createElement('div');
+          type.className = 'type type--' + c.type;
+          type.textContent = c.type;
+          row.appendChild(type);
+
+          rows.appendChild(row);
+        }
+
+        $('loading').hidden = true;
+        $('preview').hidden = false;
+        $('actions').hidden = false;
+      }
+
+      function loadPreview() {
+        $('loading').hidden = false;
+        $('preview').hidden = true;
+        $('actions').hidden = true;
+        $('error').hidden = true;
+        google.script.run
+          .withSuccessHandler(renderPreview)
+          .withFailureHandler((err) => renderError(err.message || String(err)))
+          .previewSetup();
+      }
+
+      function triggerDownload(result) {
+        try {
+          const bytes = Uint8Array.from(atob(result.base64), (c) => c.charCodeAt(0));
+          const blob = new Blob([bytes], { type: 'application/zip' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = result.filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        } catch (e) {
+          renderError('Download failed: ' + (e.message || e));
+        } finally {
+          $('download').disabled = false;
+          $('download').textContent = 'Download ZIP';
+        }
+      }
+
+      $('download').addEventListener('click', () => {
+        $('download').disabled = true;
+        $('download').textContent = 'Building…';
+        $('error').hidden = true;
+        google.script.run
+          .withSuccessHandler(triggerDownload)
+          .withFailureHandler((err) => {
+            renderError(err.message || String(err));
+            $('download').disabled = false;
+            $('download').textContent = 'Download ZIP';
+          })
+          .buildBundle();
+      });
+
+      $('refresh').addEventListener('click', loadPreview);
+
+      loadPreview();
+    </script>
+  </body>
+</html>
